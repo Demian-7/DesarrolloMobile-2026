@@ -21,6 +21,7 @@ namespace Game.Bootstrap
         [SerializeField] private HUDView _hudView;
         [SerializeField] private ZoneLook _zoneLook;
         [SerializeField] private GuideController _guideController;
+        [SerializeField] private PlaySound _playSound;
         
         [Header("Game Config & Zones")]
         [SerializeField] private GameStats _gameStats;
@@ -58,6 +59,7 @@ namespace Game.Bootstrap
             ITimeService timeService = new SystemTimeService();
             ISaveService saveService = new LocalJsonSaveService();
             CardDefinition[] allCards = Resources.LoadAll<CardDefinition>("Cards");
+            _playSound.Initialize(eventBus);
             
             _boostService = new BoostService(
                 adsService,
