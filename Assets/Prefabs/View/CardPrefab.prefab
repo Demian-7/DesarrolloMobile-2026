@@ -174,7 +174,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 0
+  m_SortingOrder: 1
   m_MaskInteraction: 0
   m_Sprite: {fileID: 7482667652216324306, guid: 311925a002f4447b3a28927169b83ea6, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -200,7 +200,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Game.Presentation.CardView
   _iconRenderer: {fileID: 6862017949686520960}
   _nameText: {fileID: 8778094544673089175}
-  _warningIcon: {fileID: 1115183476051018347}
   _lineRendererPrefab: {fileID: 7306728320046495080, guid: b439777bcd8acbb499a0d40e21d83154, type: 3}
 --- !u!114 &-5978642562588893094
 MonoBehaviour:
@@ -214,6 +213,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 97bab25fe6f346688ac5e813d51deac9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Game.Presentation.SpriteCardFx
+  _pulseGlow: 2.5
+  _pulseScale: 0.3
+  _pulseHop: 0.15
+  _pulseUpTime: 0.1
+  _pulseDownTime: 0.4
+  _unpoweredFadeSeconds: 0.25
 --- !u!1 &9153069647106338917
 GameObject:
   m_ObjectHideFlags: 0
