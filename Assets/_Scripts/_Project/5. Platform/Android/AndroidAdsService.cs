@@ -27,6 +27,8 @@ namespace Game.Platform.Android
             _rewardedAdUnitId = rewardedAdUnitId;
             _unityContext = SynchronizationContext.Current;
 
+            MobileAds.RaiseAdEventsOnUnityMainThread = true;
+
             MobileAds.Initialize(_ =>
             {
                 Debug.Log("[AndroidAdsService] Google Mobile Ads initialized.");
@@ -53,6 +55,7 @@ namespace Game.Platform.Android
                 if (error != null || ad == null)
                 {
                     Debug.LogWarning($"[AndroidAdsService] Failed to load rewarded ad: {error}");
+                    RetryLoadAfterDelay();
                     return;
                 }
 
@@ -77,6 +80,15 @@ namespace Game.Platform.Android
             });
 
             return _activeShowTcs.Task;
+        }
+        
+        private async void RetryLoadAfterDelay()
+        {
+            await Task.Delay(5000);
+            if (_unityContext != null && SynchronizationContext.Current != _unityContext)
+                _unityContext.Post(_ => LoadRewardedAd(), null);
+            else
+                LoadRewardedAd();
         }
 
         private void RegisterRewardedEvents(RewardedAd ad)

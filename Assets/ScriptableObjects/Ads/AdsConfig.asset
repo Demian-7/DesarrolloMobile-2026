@@ -14,5 +14,5 @@ MonoBehaviour:
   m_EditorClassIdentifier: Platform.Android::Game.Platform.Android.AdsConfig
   Mode: 1
   SimulatedAdMs: 1000
-  TestRewardedAdUnitId: ca-app-pub-3940256099942544~3347511713
+  TestRewardedAdUnitId: ca-app-pub-3940256099942544/5224354917
   ProductionRewardedAdUnitId: 
