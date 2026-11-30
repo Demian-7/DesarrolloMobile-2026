@@ -219,7 +219,7 @@ namespace Game.Presentation
                 foreach (var effect in selectedCard.Definition.Effects)
                 {
                     if (effect is FlatGenerationEffect flat)
-                        baseDesc += $"{flat.BaseAmount} ";
+                        baseDesc += $"{flat.BaseAmount.ToString(2)} ";
                     else if (effect is PercentageGenerationEffect perc)
                         baseDesc += $"+{perc.Percentage * 100}% ";
                     else if (effect is ModifyingEffect mod)
@@ -229,7 +229,7 @@ namespace Game.Presentation
                 if (string.IsNullOrWhiteSpace(baseDesc)) baseDesc = "0";
 
                 CurrencyValue displayEffective = isInInventory ? CurrencyValue.Zero : selectedCard.EffectiveValue;
-                _cardStatsText.text = $"Base: {baseDesc.Trim()}\nEffective: {displayEffective}";
+                _cardStatsText.text = $"Base: {baseDesc.Trim()}\nEffective: {displayEffective.ToString(2)}";
             }
         }
 
