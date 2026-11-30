@@ -13,7 +13,6 @@ namespace Game.Presentation
         [Header("UI References")]
         [SerializeField] private TextMeshProUGUI _currencyText;
         [SerializeField] private TextMeshProUGUI _rateText;
-        [SerializeField] private TextMeshProUGUI _infoText;
         [SerializeField] private AdBoostButtonView _adBoostButton;
 
         [Header("Display")]
@@ -23,6 +22,12 @@ namespace Game.Presentation
         [SerializeField] private float _chainWaitSeconds = 0.4f;
         [Tooltip("Font size percentage for the top number in the rate label.")]
         [SerializeField] private int _rateNumberSizePercent = 150;
+        
+        [Header("Card Info Overlay")]
+        [SerializeField] private GameObject _cardInfoOverlay;
+        [SerializeField] private TextMeshProUGUI _cardNameRarityText;
+        [SerializeField] private TextMeshProUGUI _cardDescriptionText;
+        [SerializeField] private TextMeshProUGUI _cardStatsText;
 
         private IEventBus _eventBus;
         private ZoneService _zoneService;
@@ -174,7 +179,7 @@ namespace Game.Presentation
 
         private void UpdateInfoText()
         {
-            if (_infoText == null) return;
+            if (_cardInfoOverlay == null) return;
 
             Zone zone = _zoneService.GetZone(_activeZoneId);
             if (zone == null) return;
@@ -194,12 +199,22 @@ namespace Game.Presentation
                 }
             }
 
-            if (selectedCard != null)
+            if (selectedCard == null)
             {
-                _infoText.enabled = true;
-                _currencyText.enabled = false;
-                _rateText.enabled = false;
+                _cardInfoOverlay.SetActive(false);
+                return;
+            }
 
+            _cardInfoOverlay.SetActive(true);
+
+            if (_cardNameRarityText != null)
+                _cardNameRarityText.text = $"{selectedCard.Definition.DisplayName}\n{selectedCard.Definition.Tier}";
+
+            if (_cardDescriptionText != null)
+                _cardDescriptionText.text = selectedCard.Definition.Description;
+
+            if (_cardStatsText != null)
+            {
                 string baseDesc = "";
                 foreach (var effect in selectedCard.Definition.Effects)
                 {
@@ -214,14 +229,7 @@ namespace Game.Presentation
                 if (string.IsNullOrWhiteSpace(baseDesc)) baseDesc = "0";
 
                 CurrencyValue displayEffective = isInInventory ? CurrencyValue.Zero : selectedCard.EffectiveValue;
-
-                _infoText.text = $"Selected: {selectedCard.Definition.DisplayName}\n{selectedCard.Definition.Description}\nBase: {baseDesc.Trim()} | Effective: {displayEffective}";
-            }
-            else
-            {
-                _infoText.enabled = false;
-                _currencyText.enabled = true;
-                _rateText.enabled = true;
+                _cardStatsText.text = $"Base: {baseDesc.Trim()}\nEffective: {displayEffective}";
             }
         }
 
