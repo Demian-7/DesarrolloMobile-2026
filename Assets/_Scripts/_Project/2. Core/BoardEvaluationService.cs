@@ -67,28 +67,46 @@ namespace Game.Core
             }
 
             int pass = 0;
-            bool changed = true;
-            while (changed)
-            {
-                changed = false;
-                pass++;
+            bool anyProgress = true;
 
+            while (anyProgress)
+            {
+                anyProgress = false;
+
+                bool localChanged = true;
+                while (localChanged)
+                {
+                    localChanged = false;
+                    pass++;
+                    context.SnapshotForNextPass();
+
+                    localChanged = TryResolvePass(board, context, allCards, resolvedCards, pass,
+                        requireAllTargets: true, wideOnly: false);
+
+                    if (!localChanged)
+                    {
+                        localChanged = TryResolvePass(board, context, allCards, resolvedCards, pass,
+                            requireAllTargets: false, wideOnly: false);
+                    }
+
+                    if (localChanged)
+                        anyProgress = true;
+                }
+
+                pass++;
                 context.SnapshotForNextPass();
 
-                changed = TryResolvePass(board, context, allCards, resolvedCards, pass,
-                    requireAllTargets: true, includeWideCards: true);
+                bool wideChanged = TryResolvePass(board, context, allCards, resolvedCards, pass,
+                    requireAllTargets: true, wideOnly: true);
 
-                if (!changed)
+                if (!wideChanged)
                 {
-                    changed = TryResolvePass(board, context, allCards, resolvedCards, pass,
-                        requireAllTargets: false, includeWideCards: false);
+                    wideChanged = TryResolvePass(board, context, allCards, resolvedCards, pass,
+                        requireAllTargets: false, wideOnly: true);
                 }
 
-                if (!changed)
-                {
-                    changed = TryResolvePass(board, context, allCards, resolvedCards, pass,
-                        requireAllTargets: false, includeWideCards: true);
-                }
+                if (wideChanged)
+                    anyProgress = true;
             }
 
             foreach (var card in allCards.Where(c => !c.IsResolved))
@@ -119,9 +137,9 @@ namespace Game.Core
             HashSet<CardInstance> resolvedCards,
             int pass,
             bool requireAllTargets,
-            bool includeWideCards)
+            bool wideOnly)
         {
-            bool anyResolved = false;
+            var candidates = new List<(CardInstance card, List<PercentageGenerationEffect> effects)>();
 
             foreach (var card in allCards)
             {
@@ -130,7 +148,8 @@ namespace Game.Core
                 var percentageEffects = card.GetEffects<PercentageGenerationEffect>().ToList();
                 if (percentageEffects.Count == 0) continue;
 
-                if (!includeWideCards && percentageEffects.Any(p => IsWideInteraction(p.Interaction.Type)))
+                bool isWideCard = percentageEffects.Any(p => IsWideInteraction(p.Interaction.Type));
+                if (isWideCard != wideOnly)
                     continue;
 
                 bool canResolve = requireAllTargets;
@@ -173,23 +192,43 @@ namespace Game.Core
 
                 if (canResolve && hasAnyMatch)
                 {
-                    CurrencyValue totalBase = CurrencyValue.Zero;
-                    foreach (var percent in percentageEffects)
-                        totalBase += percent.Evaluate(context, card.CurrentCell.Coordinate);
-
-                    card.BaseValue = totalBase;
-                    card.EffectiveValue = context.FinalizeEffectiveValue(card.CurrentCell.Coordinate, card.BaseValue);
-
-                    card.IsResolved = true;
-                    card.ResolvedPass = pass;
-                    resolvedCards.Add(card);
-                    anyResolved = true;
+                    candidates.Add((card, percentageEffects));
                 }
             }
 
-            return anyResolved;
+            if (candidates.Count == 0)
+                return false;
+
+            // In fallback passes (breaking cycles), only resolve the candidate(s) closest to (0,0)
+            // so outer cards wait one pass and can read the inner card's resolved value.
+            if (!requireAllTargets && candidates.Count > 1)
+            {
+                int minDist = candidates.Min(c => DistanceToOrigin(c.card.CurrentCell.Coordinate));
+                candidates = candidates
+                    .Where(c => DistanceToOrigin(c.card.CurrentCell.Coordinate) == minDist)
+                    .ToList();
+            }
+
+            foreach (var (card, percentageEffects) in candidates)
+            {
+                CurrencyValue totalBase = CurrencyValue.Zero;
+                foreach (var percent in percentageEffects)
+                    totalBase += percent.Evaluate(context, card.CurrentCell.Coordinate);
+
+                card.BaseValue = totalBase;
+                card.EffectiveValue = context.FinalizeEffectiveValue(card.CurrentCell.Coordinate, card.BaseValue);
+
+                card.IsResolved = true;
+                card.ResolvedPass = pass;
+                resolvedCards.Add(card);
+            }
+
+            return true;
         }
-        
+
+        private static int DistanceToOrigin(CellCoord coord)
+            => (coord.X < 0 ? -coord.X : coord.X) + (coord.Y < 0 ? -coord.Y : coord.Y);
+
         private static bool IsWideInteraction(InteractionType type)
             => type == InteractionType.Row || type == InteractionType.Column || type == InteractionType.AllMap;
     }
