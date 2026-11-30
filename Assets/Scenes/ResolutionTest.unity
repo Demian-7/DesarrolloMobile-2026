@@ -6396,7 +6396,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &720189228
 RectTransform:
   m_ObjectHideFlags: 0
@@ -6776,7 +6776,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Items help you gain (INSERT_CURRENCY_NAME) b ybeing placed on the board!
+  m_text: Items help you gain Chainstones by being placed on the board!
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 0780398d005173940a1d0d66a96e4414, type: 2}
   m_sharedMaterial: {fileID: -6556595241799632067, guid: 0780398d005173940a1d0d66a96e4414, type: 2}
@@ -11248,7 +11248,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: This number indicates how much CURRENCY you have, make it go up!
+  m_text: This number indicates how much Chainstone you have, make it go up!
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 0780398d005173940a1d0d66a96e4414, type: 2}
   m_sharedMaterial: {fileID: -6556595241799632067, guid: 0780398d005173940a1d0d66a96e4414, type: 2}
@@ -11513,7 +11513,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Thsi number indicates how much CURRENCY you earn per second!
+  m_text: Thsi number indicates how much Chainstone you earn per second!
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 0780398d005173940a1d0d66a96e4414, type: 2}
   m_sharedMaterial: {fileID: -6556595241799632067, guid: 0780398d005173940a1d0d66a96e4414, type: 2}
