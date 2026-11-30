@@ -15,5 +15,5 @@ MonoBehaviour:
   Pool:
   - Card: {fileID: 11400000, guid: f8a05db0e92406645b0ac2bca02a3074, type: 2}
     Weight: 50
-  - Card: {fileID: 11400000, guid: 2adf15b3db9c715469a98b9b59cddd2f, type: 2}
-    Weight: 35
+  - Card: {fileID: 11400000, guid: 8aa070b8037b86841a4641e0d74a152c, type: 2}
+    Weight: 20
