@@ -25,12 +25,34 @@ namespace Game.Core
 
     public class DoublingPricingStrategy : ISlotPricingStrategy
     {
-        private CurrencyValue _currentPrice;
+        private readonly CurrencyValue _basePrice;
+        private readonly float _doublingFactor;
 
-        public DoublingPricingStrategy(CurrencyValue basePrice) => _currentPrice = basePrice;
+        public DoublingPricingStrategy(CurrencyValue basePrice, float doublingFactor)
+        {
+            _basePrice = basePrice;
+            _doublingFactor = doublingFactor;
+        }
 
-        public CurrencyValue GetPrice(Board board, CellCoord coord) => _currentPrice;
+        public CurrencyValue GetPrice(Board board, CellCoord coord)
+        {
+            int unlockedCount = 0;
+            foreach (var cell in board.Cells.Values)
+            {
+                if (cell.IsUnlocked)
+                    unlockedCount++;
+            }
 
-        public void OnPurchase(CellCoord coord) => _currentPrice *= 2; // "doubled when the player buys any card slot"
+            int purchases = unlockedCount > 1 ? unlockedCount - 1 : 0;
+
+            CurrencyValue price = _basePrice;
+            for (int i = 0; i < purchases; i++)
+                price *= _doublingFactor;
+
+            return price;
+        }
+
+        public void OnPurchase(CellCoord coord)
+        { }
     }
 }

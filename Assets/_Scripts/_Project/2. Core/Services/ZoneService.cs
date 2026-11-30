@@ -34,7 +34,7 @@ namespace Game.Core
         {
             ISlotPricingStrategy pricingStrategy = definition.Mode == BoardGenerationMode.Fixed
                 ? new SequentialPricingStrategy(definition.Layout)
-                : new DoublingPricingStrategy(definition.EndlessBasePrice);
+                : new DoublingPricingStrategy(definition.EndlessBasePrice, definition.EndlessPriceDoublingFactor);
 
             var zone = new Zone
             {
@@ -169,7 +169,7 @@ namespace Game.Core
         {
             ISlotPricingStrategy pricingStrategy = definition.Mode == BoardGenerationMode.Fixed
                 ? new SequentialPricingStrategy(definition.Layout)
-                : new DoublingPricingStrategy(definition.EndlessBasePrice);
+                : new DoublingPricingStrategy(definition.EndlessBasePrice, definition.EndlessPriceDoublingFactor);
 
             var zone = new Zone
             {

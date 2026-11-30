@@ -67,6 +67,9 @@ namespace Game.Core
                         zone.Board.AddCell(coord.X, coord.Y);
 
                     zone.Board.UnlockCell(coord);
+
+                    if (zoneDef.Mode == BoardGenerationMode.InfiniteFrontier)
+                        zone.Board.AddFrontierAround(coord);
                 }
 
                 foreach (var placed in zoneData.PlacedCards)
