@@ -75,11 +75,19 @@ namespace Game.Core
 
                 context.SnapshotForNextPass();
 
-                changed = TryResolvePass(board, context, allCards, resolvedCards, pass, requireAllTargets: true);
+                changed = TryResolvePass(board, context, allCards, resolvedCards, pass,
+                    requireAllTargets: true, includeWideCards: true);
 
                 if (!changed)
                 {
-                    changed = TryResolvePass(board, context, allCards, resolvedCards, pass, requireAllTargets: false);
+                    changed = TryResolvePass(board, context, allCards, resolvedCards, pass,
+                        requireAllTargets: false, includeWideCards: false);
+                }
+
+                if (!changed)
+                {
+                    changed = TryResolvePass(board, context, allCards, resolvedCards, pass,
+                        requireAllTargets: false, includeWideCards: true);
                 }
             }
 
@@ -110,7 +118,8 @@ namespace Game.Core
             List<CardInstance> allCards,
             HashSet<CardInstance> resolvedCards,
             int pass,
-            bool requireAllTargets)
+            bool requireAllTargets,
+            bool includeWideCards)
         {
             bool anyResolved = false;
 
@@ -120,6 +129,9 @@ namespace Game.Core
 
                 var percentageEffects = card.GetEffects<PercentageGenerationEffect>().ToList();
                 if (percentageEffects.Count == 0) continue;
+
+                if (!includeWideCards && percentageEffects.Any(p => IsWideInteraction(p.Interaction.Type)))
+                    continue;
 
                 bool canResolve = requireAllTargets;
                 bool hasAnyMatch = false;
@@ -177,5 +189,8 @@ namespace Game.Core
 
             return anyResolved;
         }
+        
+        private static bool IsWideInteraction(InteractionType type)
+            => type == InteractionType.Row || type == InteractionType.Column || type == InteractionType.AllMap;
     }
 }
