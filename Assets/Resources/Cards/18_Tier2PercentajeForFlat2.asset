@@ -25,11 +25,11 @@ MonoBehaviour:
     version: 2
     RefIds:
     - rid: 1440128879998009354
-      type: {class: PercentageGenerationEffect, ns: Game.Core, asm: Assembly-CSharp}
+      type: {class: PercentageGenerationEffect, ns: Game.Core, asm: Core}
       data:
         Interaction:
           Type: 1
-          Directions: -1
+          Directions: 0
           Range: 1
           FilterType: 0
           FilterByType: {fileID: 0}
