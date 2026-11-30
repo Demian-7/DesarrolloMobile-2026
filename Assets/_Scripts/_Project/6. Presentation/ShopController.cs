@@ -17,23 +17,20 @@ namespace Game.Presentation
         [Tooltip("The 'X' button inside the shop panel that closes it.")]
         [SerializeField] private Button _closeShopButton;
 
-        [Header("UI Pack Buttons")]
-        [SerializeField] private Button _buyBasicButton;
-        [SerializeField] private Button _buyMultiplierButton;
-        [SerializeField] private Button _buyBufferButton;
-
-        [Header("UI Price Texts")]
-        [SerializeField] private TextMeshProUGUI _basicPriceText;
-        [SerializeField] private TextMeshProUGUI _multiplierPriceText;
-        [SerializeField] private TextMeshProUGUI _bufferPriceText;
+        [Header("Dynamic Pack List")]
+        [Tooltip("The ShopButton prefab to instantiate for each pack.")]
+        [SerializeField] private RectTransform _packButtonPrefab;
+        [Tooltip("The VerticalLayoutGroup Content transform where pack buttons are spawned.")]
+        [SerializeField] private Transform _packButtonContainer;
 
         private IEventBus _eventBus;
         private ZoneService _zoneService;
         private ShopService _shopService;
         private string _activeZoneId;
-
-        private Button[] _buttons;
-        private TextMeshProUGUI[] _priceTexts;
+        
+        private readonly List<GameObject> _spawnedRoots = new();
+        private readonly List<Button> _spawnedButtons = new();
+        private readonly List<TextMeshProUGUI> _spawnedTexts = new();
 
         public void Initialize(IEventBus eventBus, ZoneService zoneService, ShopService shopService, string activeZoneId)
         {
@@ -41,15 +38,6 @@ namespace Game.Presentation
             _zoneService = zoneService;
             _shopService = shopService;
             _activeZoneId = activeZoneId;
-
-            _buttons = new[] { _buyBasicButton, _buyMultiplierButton, _buyBufferButton };
-            _priceTexts = new[] { _basicPriceText, _multiplierPriceText, _bufferPriceText };
-
-            for (int i = 0; i < _buttons.Length; i++)
-            {
-                int packIndex = i;
-                _buttons[i].onClick.AddListener(() => TryBuyPackAtIndex(packIndex));
-            }
 
             if (_openShopButton != null)
                 _openShopButton.onClick.AddListener(ToggleShop);
@@ -76,14 +64,29 @@ namespace Game.Presentation
                 _eventBus.Unsubscribe<UIPanelOpenedEvent>(OnOtherPanelOpened);
             }
 
-            if (_buttons != null)
-            {
-                foreach (var button in _buttons)
-                    if (button != null) button.onClick.RemoveAllListeners();
-            }
+            foreach (var button in _spawnedButtons)
+                if (button != null) button.onClick.RemoveAllListeners();
 
             if (_openShopButton != null) _openShopButton.onClick.RemoveListener(ToggleShop);
             if (_closeShopButton != null) _closeShopButton.onClick.RemoveListener(CloseShop);
+        }
+
+        private void EnsureButtonCount(int requiredCount)
+        {
+            while (_spawnedButtons.Count < requiredCount)
+            {
+                int packIndex = _spawnedButtons.Count;
+                RectTransform root = Instantiate(_packButtonPrefab, _packButtonContainer);
+
+                Button btn = root.GetComponentInChildren<Button>();
+                TextMeshProUGUI label = root.GetComponentInChildren<TextMeshProUGUI>();
+
+                btn.onClick.AddListener(() => TryBuyPackAtIndex(packIndex));
+
+                _spawnedRoots.Add(root.gameObject);
+                _spawnedButtons.Add(btn);
+                _spawnedTexts.Add(label);
+            }
         }
 
         private void ToggleShop()
@@ -126,20 +129,23 @@ namespace Game.Presentation
             if (zone == null) return;
 
             List<CardPackDefinition> packs = zone.Definition.AvailablePacks;
+            int packCount = packs != null ? packs.Count : 0;
 
-            for (int i = 0; i < _buttons.Length; i++)
+            EnsureButtonCount(packCount);
+
+            for (int i = 0; i < _spawnedButtons.Count; i++)
             {
-                bool hasPack = packs != null && i < packs.Count && packs[i] != null;
-                _buttons[i].gameObject.SetActive(hasPack);
+                bool hasPack = i < packCount && packs[i] != null;
+                _spawnedRoots[i].SetActive(hasPack);
 
-                if (hasPack)
+                if (hasPack && _spawnedTexts[i] != null)
                 {
                     CardPackDefinition pack = packs[i];
                     string displayName = string.IsNullOrEmpty(pack.DisplayName)
                         ? $"Pack {i + 1}"
                         : pack.DisplayName;
 
-                    _priceTexts[i].text = $"{displayName}\n(${pack.Price})";
+                    _spawnedTexts[i].text = $"{displayName}\n(${pack.Price})";
                 }
             }
 
@@ -153,11 +159,11 @@ namespace Game.Presentation
 
             List<CardPackDefinition> packs = zone.Definition.AvailablePacks;
 
-            for (int i = 0; i < _buttons.Length; i++)
+            for (int i = 0; i < packs.Count && i < _spawnedButtons.Count; i++)
             {
-                if (i < packs.Count && packs[i] != null)
+                if (packs[i] != null)
                 {
-                    _buttons[i].interactable = currentBalance >= packs[i].Price;
+                    _spawnedButtons[i].interactable = currentBalance >= packs[i].Price;
                 }
             }
         }
@@ -179,7 +185,6 @@ namespace Game.Presentation
             }
 
             _shopService.TryOpenPack(zone, packDef);
-
             RefreshShopForActiveZone();
         }
 
