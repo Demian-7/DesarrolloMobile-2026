@@ -27,6 +27,7 @@ namespace Game.Bootstrap
         [SerializeField] private List<ZoneDefinition> _zones;
         
         [Header("Ad Boost")]
+        [SerializeField] private AdsConfig _adsConfig;
         [SerializeField] private float _boostMultiplier = 2f;
         [SerializeField] private float _boostDurationSeconds = 120f;
         [SerializeField] private float _adCooldownSeconds = 60f;
@@ -52,9 +53,9 @@ namespace Game.Bootstrap
             
             var eventBus = new EventBus();
             var mobileInput = gameObject.AddComponent<MobileTouchInputProvider>();
+            IAdsService adsService = CreateAdsService();
             IInputProvider inputProvider = mobileInput;
             ITimeService timeService = new SystemTimeService();
-            IAdsService adsService = new MockAdsService();
             ISaveService saveService = new LocalJsonSaveService();
             CardDefinition[] allCards = Resources.LoadAll<CardDefinition>("Cards");
             
@@ -164,6 +165,16 @@ namespace Game.Bootstrap
         private void OnApplicationQuit()
         {
             _saveCoordinator?.SaveGame();
+        }
+
+        private IAdsService CreateAdsService()
+        {
+            return _adsConfig.Mode switch
+            {
+                AdsMode.Mock => new MockAdsService(_adsConfig.SimulatedAdMs),
+                AdsMode.TestAds or AdsMode.Production => new AndroidAdsService(_adsConfig.ActiveRewardedAdUnitId),
+                _ => new MockAdsService()
+            };
         }
 
         [ContextMenu("Delete Save")]

@@ -2,10 +2,12 @@ using System;
 using System.Linq;
 using Game.Foundation;
 using UnityEngine;
+using UnityEngine.Scripting.APIUpdating;
 
 namespace Game.Core
 {
     [Serializable]
+    [MovedFrom(false, sourceNamespace: "Game.Core", sourceAssembly: "Assembly-CSharp")]
     public class FlatGenerationEffect : GeneratingEffect
     {
         [Tooltip("The fixed base amount of currency this card generates by itself.")]
@@ -18,6 +20,7 @@ namespace Game.Core
     }
 
     [Serializable]
+    [MovedFrom(false, sourceNamespace: "Game.Core", sourceAssembly: "Assembly-CSharp")]
     public class PercentageGenerationEffect : GeneratingEffect
     {
         [Tooltip("Defines which surrounding or board-wide cards this effect targets and filters.")]

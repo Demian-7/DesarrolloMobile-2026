@@ -1,6 +1,7 @@
 using System;
 using Game.Foundation;
 using UnityEngine;
+using UnityEngine.Scripting.APIUpdating;
 
 namespace Game.Core
 {
@@ -24,6 +25,7 @@ namespace Game.Core
     }
 
     [Serializable]
+    [MovedFrom(false, sourceNamespace: "Game.Core", sourceAssembly: "Assembly-CSharp")]
     public class BuffEffect : ModifyingEffect
     {
         [Tooltip("Defines which cards receive this buff.")]
@@ -38,6 +40,7 @@ namespace Game.Core
     }
 
     [Serializable]
+    [MovedFrom(false, sourceNamespace: "Game.Core", sourceAssembly: "Assembly-CSharp")]
     public class DebuffEffect : ModifyingEffect
     {
         [Tooltip("Defines which cards are affected by this debuff.")]

@@ -6396,7 +6396,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &720189228
 RectTransform:
   m_ObjectHideFlags: 0
@@ -10354,6 +10354,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 83aa5353251f2494d92e92fbdb605bb6, type: 2}
   - {fileID: 11400000, guid: 411174b8dff59254e985a35f919df8f7, type: 2}
   - {fileID: 11400000, guid: f38c2fc041f9aa44ebca2c8a3be9ff94, type: 2}
+  _adsConfig: {fileID: 11400000, guid: 55f6eaa92255e884686153f16b7e8e73, type: 2}
   _boostMultiplier: 2
   _boostDurationSeconds: 300
   _adCooldownSeconds: 900

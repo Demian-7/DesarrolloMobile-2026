@@ -1,0 +1,19 @@
+{
+    "name": "Platform.Android",
+    "rootNamespace": "Game.Platform.Android",
+    "references": [
+        "GUID:f23c69eb9afd73d49aa1cf6bad866682",
+        "GUID:e480f70c27d772f4ea2fef085c1e9e3f",
+        "GUID:db626050b007a5344bf164146c6a36f1",
+        "GUID:b9151d52d1ddeae4cb8e747d91adedff"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

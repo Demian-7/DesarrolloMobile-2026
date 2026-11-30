@@ -1,0 +1,19 @@
+{
+    "name": "Input.Mobile",
+    "rootNamespace": "Game.Input.Mobile",
+    "references": [
+        "GUID:b9151d52d1ddeae4cb8e747d91adedff",
+        "GUID:db626050b007a5344bf164146c6a36f1",
+        "GUID:e480f70c27d772f4ea2fef085c1e9e3f",
+        "GUID:75469ad4d38634e559750d17036d5f7c"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}
