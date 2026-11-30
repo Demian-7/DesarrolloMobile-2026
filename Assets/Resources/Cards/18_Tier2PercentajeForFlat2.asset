@@ -29,7 +29,7 @@ MonoBehaviour:
       data:
         Interaction:
           Type: 1
-          Directions: 0
+          Directions: -1
           Range: 1
           FilterType: 0
           FilterByType: {fileID: 0}

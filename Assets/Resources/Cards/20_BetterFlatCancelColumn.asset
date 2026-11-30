@@ -14,12 +14,13 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Game.Core.CardDefinition
   Id: 20
   DisplayName: Slasher
-  Description: Generates 5 flat. Negates item generation in column.
+  Description: Generates 500% of the items in the row. Negates item generation in
+    column.
   Tier: 0
   Family: {fileID: 0}
   Icon: {fileID: 21300000, guid: 4c5956e15423a3344b6e15e9150e04da, type: 3}
   Effects:
-  - rid: 8208896145699110912
+  - rid: 1440128916690042945
   - rid: 1440128879998009356
   IconColor: {r: 0.9169811, g: 0.88400114, b: 0.21280874, a: 0}
   references:
@@ -37,9 +38,19 @@ MonoBehaviour:
           FilterByTier: 0
           FilterByFamily: {fileID: 0}
         Magnitude: 1
-    - rid: 8208896145699110912
-      type: {class: FlatGenerationEffect, ns: Game.Core, asm: Assembly-CSharp}
+    - rid: 1440128916690042945
+      type: {class: PercentageGenerationEffect, ns: Game.Core, asm: Assembly-CSharp}
       data:
-        BaseAmount:
-          <Mantissa>k__BackingField: 5
+        Interaction:
+          Type: 2
+          Directions: 0
+          Range: 1
+          FilterType: 0
+          FilterByType: {fileID: 0}
+          FilterByTier: 0
+          FilterByFamily: {fileID: 0}
+        Mode: 0
+        Percentage: 5
+        FlatPerMatch:
+          <Mantissa>k__BackingField: 0
           <Exponent>k__BackingField: 0
