@@ -87,16 +87,45 @@ namespace Game.Presentation
         public void ShowDragPreview(Zone zone, CardDefinition cardDef, CellCoord hoverCoord)
         {
             ClearDragPreview();
-            List<Cell> targets = GetTargetCellsForCard(zone, cardDef, hoverCoord);
-
-            if (targets == null)
+            if (cardDef == null || cardDef.Effects == null)
                 return;
 
-            foreach (var target in targets)
+            var cellStates = new Dictionary<CellCoord, bool>();
+
+            foreach (var effect in cardDef.Effects)
             {
-                if (_activeCells.TryGetValue(target.Coordinate, out CellView cellView))
+                CardInteraction interaction = null;
+                bool isDebuff = false;
+
+                if (effect is PercentageGenerationEffect perc)
+                    interaction = perc.Interaction;
+                else if (effect is BuffEffect buff)
+                    interaction = buff.Interaction;
+                else if (effect is DebuffEffect debuff)
                 {
-                    cellView.SetHighlight(true);
+                    interaction = debuff.Interaction;
+                    isDebuff = true;
+                }
+
+                if (interaction == null)
+                    continue;
+
+                foreach (var target in zone.Board.ResolveInteraction(interaction, hoverCoord))
+                {
+                    // If a card applies both a positive effect and a debuff to the same cell
+                    // (e.g. +300% adjacent + negate adjacent), debuff (red) takes priority.
+                    if (cellStates.TryGetValue(target.Coordinate, out bool alreadyDebuff))
+                        cellStates[target.Coordinate] = alreadyDebuff || isDebuff;
+                    else
+                        cellStates[target.Coordinate] = isDebuff;
+                }
+            }
+
+            foreach (var kvp in cellStates)
+            {
+                if (_activeCells.TryGetValue(kvp.Key, out CellView cellView))
+                {
+                    cellView.SetHighlight(true, kvp.Value);
                 }
             }
         }
