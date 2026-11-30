@@ -10357,7 +10357,7 @@ MonoBehaviour:
   _adsConfig: {fileID: 11400000, guid: 55f6eaa92255e884686153f16b7e8e73, type: 2}
   _boostMultiplier: 2
   _boostDurationSeconds: 300
-  _adCooldownSeconds: 2
+  _adCooldownSeconds: 900
   _autoSaveIntervalSeconds: 60
 --- !u!1001 &1102302312
 PrefabInstance:
@@ -16666,8 +16666,8 @@ RectTransform:
   - {fileID: 1239319544}
   - {fileID: 392001968}
   - {fileID: 854614579}
-  - {fileID: 1234609279}
   - {fileID: 1507896510}
+  - {fileID: 1234609279}
   m_Father: {fileID: 1783468510}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}

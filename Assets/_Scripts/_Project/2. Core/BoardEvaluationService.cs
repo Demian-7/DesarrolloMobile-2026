@@ -15,7 +15,7 @@ namespace Game.Core
             _eventBus = eventBus;
             _zoneService = zoneService;
             _globalUpgrades = globalUpgrades;
-            
+
             _eventBus.Subscribe<BoardChangedEvent>(OnBoardChanged);
         }
 
@@ -24,9 +24,9 @@ namespace Game.Core
             Zone targetZone = _zoneService.GetZone(evt.ZoneId);
             if (targetZone == null)
                 return;
-            
+
             BoardGenerationResult result = EvaluateBoard(targetZone.Board);
-            
+
             _eventBus.Publish(new GenerationRateChangedEvent(evt.ZoneId, result.TotalRate));
         }
 
@@ -72,44 +72,17 @@ namespace Game.Core
             {
                 changed = false;
                 pass++;
-                
-                context.SnapshotForNextPass(); 
 
-                foreach (var card in allCards.Where(c => !c.IsResolved))
+                context.SnapshotForNextPass();
+
+                changed = TryResolvePass(board, context, allCards, resolvedCards, pass, requireAllTargets: true);
+
+                if (!changed)
                 {
-                    var percentageEffects = card.GetEffects<PercentageGenerationEffect>().ToList();
-                    if (percentageEffects.Count > 0)
-                    {
-                        bool canResolve = false;
-                        CurrencyValue totalBase = CurrencyValue.Zero;
-
-                        foreach (var percent in percentageEffects)
-                        {
-                            var targets = board.ResolveInteraction(percent.Interaction, card.CurrentCell.Coordinate);
-                            
-                            bool hasResolvedTarget = targets.Any(t => context.TryGetEffectiveValue(t.Coordinate, out _));
-
-                            if (hasResolvedTarget)
-                            {
-                                canResolve = true;
-                                totalBase += percent.Evaluate(context, card.CurrentCell.Coordinate);
-                            }
-                        }
-
-                        if (canResolve)
-                        {
-                            card.BaseValue = totalBase;
-                            card.EffectiveValue = context.FinalizeEffectiveValue(card.CurrentCell.Coordinate, card.BaseValue);
-
-                            card.IsResolved = true;
-                            card.ResolvedPass = pass;
-                            resolvedCards.Add(card);
-                            changed = true;
-                        }
-                    }
+                    changed = TryResolvePass(board, context, allCards, resolvedCards, pass, requireAllTargets: false);
                 }
             }
-            
+
             foreach (var card in allCards.Where(c => !c.IsResolved))
             {
                 card.EffectiveValue = context.FinalizeEffectiveValue(card.CurrentCell.Coordinate, card.BaseValue);
@@ -117,18 +90,92 @@ namespace Game.Core
 
             CurrencyValue totalRate = CurrencyValue.Zero;
             var perCellValues = new Dictionary<CellCoord, CurrencyValue>();
-                    
+
             foreach (var card in allCards)
             {
                 totalRate += card.EffectiveValue;
                 perCellValues[card.CurrentCell.Coordinate] = card.EffectiveValue;
             }
 
-            return new BoardGenerationResult 
-            { 
+            return new BoardGenerationResult
+            {
                 TotalRate = totalRate,
                 PerCellEffectiveValues = perCellValues
             };
+        }
+
+        private static bool TryResolvePass(
+            Board board,
+            BoardEvaluationContext context,
+            List<CardInstance> allCards,
+            HashSet<CardInstance> resolvedCards,
+            int pass,
+            bool requireAllTargets)
+        {
+            bool anyResolved = false;
+
+            foreach (var card in allCards)
+            {
+                if (card.IsResolved) continue;
+
+                var percentageEffects = card.GetEffects<PercentageGenerationEffect>().ToList();
+                if (percentageEffects.Count == 0) continue;
+
+                bool canResolve = requireAllTargets;
+                bool hasAnyMatch = false;
+
+                foreach (var percent in percentageEffects)
+                {
+                    var matchingTargets = board.ResolveInteraction(percent.Interaction, card.CurrentCell.Coordinate)
+                        .Where(t => t.OccupiedCard != null && percent.Interaction.Matches(t.OccupiedCard.Definition))
+                        .ToList();
+
+                    if (matchingTargets.Count == 0)
+                        continue;
+
+                    hasAnyMatch = true;
+
+                    if (percent.Mode == GenerationAggregationMode.FlatPerMatch)
+                    {
+                        if (!requireAllTargets) canResolve = true;
+                        continue;
+                    }
+
+                    if (requireAllTargets)
+                    {
+                        if (!matchingTargets.All(t => context.TryGetEffectiveValue(t.Coordinate, out _)))
+                        {
+                            canResolve = false;
+                            break;
+                        }
+                    }
+                    else
+                    {
+                        if (matchingTargets.Any(t => context.TryGetEffectiveValue(t.Coordinate, out _)))
+                        {
+                            canResolve = true;
+                            break;
+                        }
+                    }
+                }
+
+                if (canResolve && hasAnyMatch)
+                {
+                    CurrencyValue totalBase = CurrencyValue.Zero;
+                    foreach (var percent in percentageEffects)
+                        totalBase += percent.Evaluate(context, card.CurrentCell.Coordinate);
+
+                    card.BaseValue = totalBase;
+                    card.EffectiveValue = context.FinalizeEffectiveValue(card.CurrentCell.Coordinate, card.BaseValue);
+
+                    card.IsResolved = true;
+                    card.ResolvedPass = pass;
+                    resolvedCards.Add(card);
+                    anyResolved = true;
+                }
+            }
+
+            return anyResolved;
         }
     }
 }
