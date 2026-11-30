@@ -38,62 +38,98 @@ MonoBehaviour:
       <Mantissa>k__BackingField: 1
       <Exponent>k__BackingField: 2
   - Coordinate:
-      X: 4
-      Y: 0
+      X: 1
+      Y: 1
     Price:
       <Mantissa>k__BackingField: 5
       <Exponent>k__BackingField: 2
   - Coordinate:
-      X: 5
-      Y: 0
-    Price:
-      <Mantissa>k__BackingField: 1
-      <Exponent>k__BackingField: 3
-  - Coordinate:
-      X: 6
-      Y: 0
-    Price:
-      <Mantissa>k__BackingField: 2
-      <Exponent>k__BackingField: 3
-  - Coordinate:
-      X: 6
-      Y: 0
-    Price:
-      <Mantissa>k__BackingField: 2
-      <Exponent>k__BackingField: 3
-  - Coordinate:
-      X: 0
-      Y: -1
-    Price:
-      <Mantissa>k__BackingField: 2
-      <Exponent>k__BackingField: 2
-  - Coordinate:
-      X: 1
-      Y: -1
-    Price:
-      <Mantissa>k__BackingField: 8
-      <Exponent>k__BackingField: 2
-  - Coordinate:
       X: 2
-      Y: -1
+      Y: 1
     Price:
       <Mantissa>k__BackingField: 1
       <Exponent>k__BackingField: 3
   - Coordinate:
       X: 3
-      Y: -1
+      Y: 1
     Price:
-      <Mantissa>k__BackingField: 1.5
+      <Mantissa>k__BackingField: 2
       <Exponent>k__BackingField: 3
   - Coordinate:
       X: 4
-      Y: -1
+      Y: 1
     Price:
-      <Mantissa>k__BackingField: 2.5
+      <Mantissa>k__BackingField: 3
       <Exponent>k__BackingField: 3
   - Coordinate:
-      X: 5
-      Y: -1
+      X: 2
+      Y: 2
+    Price:
+      <Mantissa>k__BackingField: 4
+      <Exponent>k__BackingField: 3
+  - Coordinate:
+      X: 3
+      Y: 2
     Price:
       <Mantissa>k__BackingField: 5
       <Exponent>k__BackingField: 3
+  - Coordinate:
+      X: 4
+      Y: 2
+    Price:
+      <Mantissa>k__BackingField: 7.5
+      <Exponent>k__BackingField: 3
+  - Coordinate:
+      X: 5
+      Y: 2
+    Price:
+      <Mantissa>k__BackingField: 1
+      <Exponent>k__BackingField: 4
+  - Coordinate:
+      X: 3
+      Y: 3
+    Price:
+      <Mantissa>k__BackingField: 1.2
+      <Exponent>k__BackingField: 4
+  - Coordinate:
+      X: 4
+      Y: 3
+    Price:
+      <Mantissa>k__BackingField: 1.5
+      <Exponent>k__BackingField: 4
+  - Coordinate:
+      X: 5
+      Y: 3
+    Price:
+      <Mantissa>k__BackingField: 2
+      <Exponent>k__BackingField: 4
+  - Coordinate:
+      X: 6
+      Y: 3
+    Price:
+      <Mantissa>k__BackingField: 3
+      <Exponent>k__BackingField: 4
+  - Coordinate:
+      X: 4
+      Y: 4
+    Price:
+      <Mantissa>k__BackingField: 5
+      <Exponent>k__BackingField: 4
+  - Coordinate:
+      X: 5
+      Y: 4
+    Price:
+      <Mantissa>k__BackingField: 6.5
+      <Exponent>k__BackingField: 4
+  - Coordinate:
+      X: 6
+      Y: 4
+    Price:
+      <Mantissa>k__BackingField: 8.5
+      <Exponent>k__BackingField: 4
+  - Coordinate:
+      X: 7
+      Y: 4
+    Price:
+      <Mantissa>k__BackingField: 1
+      <Exponent>k__BackingField: 5

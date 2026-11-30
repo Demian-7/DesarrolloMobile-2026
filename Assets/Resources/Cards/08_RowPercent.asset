@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Game.Core.CardDefinition
   Id: 08
   DisplayName: Wooden Hammer
-  Description: 
+  Description: Generates 150% of the items in the row.
   Tier: 0
   Family: {fileID: 0}
   Icon: {fileID: 21300000, guid: d5cf7da9bace2e344adf4b05327893de, type: 3}
@@ -29,8 +29,8 @@ MonoBehaviour:
       data:
         Interaction:
           Type: 2
-          Directions: -1
-          Range: 3
+          Directions: 0
+          Range: 1
           FilterType: 0
           FilterByType: {fileID: 0}
           FilterByTier: 0

@@ -10,12 +10,10 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 2481a08884ea4e8d9adf3938383175cf, type: 3}
-  m_Name: 08_Set
+  m_Name: 08_Set_Tier2Extra
   m_EditorClassIdentifier: Assembly-CSharp::Game.Core.CardSetDefinition
   Pool:
-  - Card: {fileID: 11400000, guid: a9e313f8eb18868448105bcfaace9ddc, type: 2}
-    Weight: 50
-  - Card: {fileID: 11400000, guid: 60edcb854a359fd42919007fd230d703, type: 2}
+  - Card: {fileID: 11400000, guid: 410e0081791a9fb4abbe500dae279fe0, type: 2}
     Weight: 40
-  - Card: {fileID: 11400000, guid: 6568213f5352f084b9b92c50e49c1b4a, type: 2}
-    Weight: 40
+  - Card: {fileID: 11400000, guid: 8aa070b8037b86841a4641e0d74a152c, type: 2}
+    Weight: 25

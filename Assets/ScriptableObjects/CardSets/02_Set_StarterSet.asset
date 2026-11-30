@@ -23,3 +23,5 @@ MonoBehaviour:
     Weight: 30
   - Card: {fileID: 11400000, guid: 7e89a6268ea6abe478e3db1889cf2ffe, type: 2}
     Weight: 30
+  - Card: {fileID: 11400000, guid: 60edcb854a359fd42919007fd230d703, type: 2}
+    Weight: 30

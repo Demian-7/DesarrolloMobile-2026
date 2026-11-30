@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Zone_03
   m_EditorClassIdentifier: Assembly-CSharp::Game.Core.ZoneDefinition
   Id: Zone_03
-  DisplayName: Purpleia
+  DisplayName: Indigaia
   Mode: 0
   Layout: {fileID: 11400000, guid: cc03ee93764946e4fafa593046037414, type: 2}
   EndlessBasePrice:
