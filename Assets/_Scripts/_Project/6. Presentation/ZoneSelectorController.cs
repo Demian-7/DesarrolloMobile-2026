@@ -54,16 +54,20 @@ namespace Game.Presentation
             _eventBus.Subscribe<CurrencyChangedEvent>(OnCurrencyChanged);
             _eventBus.Subscribe<ZoneUnlockedEvent>(OnZoneUnlocked);
             _eventBus.Subscribe<ActiveZoneChangedEvent>(OnActiveZoneChanged);
+            _eventBus.Subscribe<UIPanelOpenedEvent>(OnOtherPanelOpened);
 
             RefreshButtons();
         }
 
         private void OnDestroy()
         {
-            if (_eventBus == null) return;
+            if (_eventBus == null) 
+                return;
+            
             _eventBus.Unsubscribe<CurrencyChangedEvent>(OnCurrencyChanged);
             _eventBus.Unsubscribe<ZoneUnlockedEvent>(OnZoneUnlocked);
             _eventBus.Unsubscribe<ActiveZoneChangedEvent>(OnActiveZoneChanged);
+            _eventBus.Unsubscribe<UIPanelOpenedEvent>(OnOtherPanelOpened);
         }
 
         private void ToggleZonePanel()
@@ -75,6 +79,7 @@ namespace Game.Presentation
             
             if (newState)
             {
+                _eventBus.Publish(new UIPanelOpenedEvent(this));
                 RefreshButtons();
             }
         }
@@ -164,6 +169,14 @@ namespace Game.Presentation
 
                     _zoneButtons[i].interactable = isInPreviousZone && canAfford;
                 }
+            }
+        }
+
+        private void OnOtherPanelOpened(UIPanelOpenedEvent evt)
+        {
+            if (evt.Sender != (object)this)
+            {
+                CloseZonePanel();
             }
         }
     }

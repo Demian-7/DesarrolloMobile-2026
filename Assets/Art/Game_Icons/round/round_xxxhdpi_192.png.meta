@@ -1,5 +1,5 @@
 fileFormatVersion: 2
-guid: d391a581ff329774a9d1780d37ac1e38
+guid: 028b0469353695644898eb2c8fb9f8a6
 TextureImporter:
   internalIDToNameTable: []
   externalObjects: {}
@@ -45,7 +45,7 @@ TextureImporter:
   compressionQuality: 50
   spriteMode: 1
   spriteExtrude: 1
-  spriteMeshType: 0
+  spriteMeshType: 1
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
   spritePixelsToUnits: 100

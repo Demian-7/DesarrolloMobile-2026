@@ -62,6 +62,7 @@ namespace Game.Presentation
 
             _eventBus.Subscribe<CurrencyChangedEvent>(OnCurrencyChanged);
             _eventBus.Subscribe<ActiveZoneChangedEvent>(OnActiveZoneChanged);
+            _eventBus.Subscribe<UIPanelOpenedEvent>(OnOtherPanelOpened);
 
             RefreshShopForActiveZone();
         }
@@ -72,6 +73,7 @@ namespace Game.Presentation
             {
                 _eventBus.Unsubscribe<CurrencyChangedEvent>(OnCurrencyChanged);
                 _eventBus.Unsubscribe<ActiveZoneChangedEvent>(OnActiveZoneChanged);
+                _eventBus.Unsubscribe<UIPanelOpenedEvent>(OnOtherPanelOpened);
             }
 
             if (_buttons != null)
@@ -93,6 +95,7 @@ namespace Game.Presentation
 
             if (newState)
             {
+                _eventBus.Publish(new UIPanelOpenedEvent(this));
                 RefreshShopForActiveZone();
             }
         }
@@ -173,6 +176,14 @@ namespace Game.Presentation
             _shopService.TryOpenPack(zone, packDef);
 
             RefreshShopForActiveZone();
+        }
+
+        private void OnOtherPanelOpened(UIPanelOpenedEvent evt)
+        {
+            if (evt.Sender != (object)this)
+            {
+                CloseShop();
+            }
         }
     }
 }

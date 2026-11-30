@@ -931,7 +931,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 64cc8a40f9848a54c94bf232155b0b4f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: TMPEffects::TMPEffects.Components.TMPAnimator
-  database: {fileID: 0}
+  database: {fileID: 11400000, guid: f0a33761ff6919d4a9979ee36980a29d, type: 2}
   context:
     scaleAnimations: 1
     scaleUniformly: 1
@@ -959,8 +959,8 @@ MonoBehaviour:
     _serializedList: []
   preview: 0
   useDefaultDatabase: 1
-  useDefaultKeywordDatabase: 1
-  initDatabase: 0
+  useDefaultKeywordDatabase: 0
+  initDatabase: 1
   previewUpdatesPerSecond: 60
   previewTimeScale: 1
 --- !u!1 &121279821
@@ -3208,11 +3208,6 @@ RectTransform:
   m_CorrespondingSourceObject: {fileID: 5875210213010991960, guid: 440c543eed353c4499a8fe8495e6165b, type: 3}
   m_PrefabInstance: {fileID: 384683620}
   m_PrefabAsset: {fileID: 0}
---- !u!1 &390826720 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 6045563387500616789, guid: f5f117ac63b85b9438d8bb92839feede, type: 3}
-  m_PrefabInstance: {fileID: 891644632}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1 &392001967
 GameObject:
   m_ObjectHideFlags: 0
@@ -3878,11 +3873,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1058739022}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &454530648 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 6045563387500616789, guid: f5f117ac63b85b9438d8bb92839feede, type: 3}
-  m_PrefabInstance: {fileID: 468213102}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &468213102
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -3917,11 +3907,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1910619579418187329, guid: f5f117ac63b85b9438d8bb92839feede, type: 3}
       propertyPath: m_SizeDelta.x
-      value: 640
+      value: 960
       objectReference: {fileID: 0}
     - target: {fileID: 1910619579418187329, guid: f5f117ac63b85b9438d8bb92839feede, type: 3}
       propertyPath: m_SizeDelta.y
-      value: 120
+      value: 300
       objectReference: {fileID: 0}
     - target: {fileID: 1910619579418187329, guid: f5f117ac63b85b9438d8bb92839feede, type: 3}
       propertyPath: m_LocalPosition.x
@@ -3975,17 +3965,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: ShopButton (2)
       objectReference: {fileID: 0}
-    - target: {fileID: 7409753302537096163, guid: f5f117ac63b85b9438d8bb92839feede, type: 3}
-      propertyPath: m_text
-      value: Zone 4
-      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 6045563387500616789, guid: f5f117ac63b85b9438d8bb92839feede, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 468213108}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: f5f117ac63b85b9438d8bb92839feede, type: 3}
 --- !u!224 &468213103 stripped
 RectTransform:
@@ -3997,7 +3980,7 @@ MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 7409753302537096163, guid: f5f117ac63b85b9438d8bb92839feede, type: 3}
   m_PrefabInstance: {fileID: 468213102}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 454530648}
+  m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
@@ -4014,50 +3997,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Button
---- !u!114 &468213108
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 454530648}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 64cc8a40f9848a54c94bf232155b0b4f, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: TMPEffects::TMPEffects.Components.TMPAnimator
-  database: {fileID: 0}
-  context:
-    scaleAnimations: 1
-    scaleUniformly: 1
-    useScaledTime: 1
-    tmpAnimator: {fileID: 468213108}
-  updateFrom: 0
-  animateOnStart: 1
-  animationsOverride: 0
-  defaultAnimationsStrings: []
-  defaultShowAnimationsStrings: []
-  defaultHideAnimationsStrings: []
-  excludedCharacters: 
-  excludedCharactersShow: 
-  excludedCharactersHide: 
-  excludePunctuation: 0
-  excludePunctuationShow: 0
-  excludePunctuationHide: 0
-  sceneKeywordDatabase: {fileID: 0}
-  keywordDatabase: {fileID: 0}
-  sceneAnimations:
-    _serializedList: []
-  sceneShowAnimations:
-    _serializedList: []
-  sceneHideAnimations:
-    _serializedList: []
-  preview: 0
-  useDefaultDatabase: 1
-  useDefaultKeywordDatabase: 1
-  initDatabase: 0
-  previewUpdatesPerSecond: 60
-  previewTimeScale: 1
 --- !u!1001 &474654353
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -5935,7 +5874,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 1, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 0, y: -224.99997}
+  m_AnchoredPosition: {x: 0, y: -225}
   m_SizeDelta: {x: 1486, y: -550}
   m_Pivot: {x: 1, y: 0.5}
 --- !u!114 &653972231
@@ -6327,11 +6266,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1910619579418187329, guid: f5f117ac63b85b9438d8bb92839feede, type: 3}
       propertyPath: m_SizeDelta.x
-      value: 640
+      value: 960
       objectReference: {fileID: 0}
     - target: {fileID: 1910619579418187329, guid: f5f117ac63b85b9438d8bb92839feede, type: 3}
       propertyPath: m_SizeDelta.y
-      value: 120
+      value: 300
       objectReference: {fileID: 0}
     - target: {fileID: 1910619579418187329, guid: f5f117ac63b85b9438d8bb92839feede, type: 3}
       propertyPath: m_LocalPosition.x
@@ -6385,17 +6324,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: ShopButton (1)
       objectReference: {fileID: 0}
-    - target: {fileID: 7409753302537096163, guid: f5f117ac63b85b9438d8bb92839feede, type: 3}
-      propertyPath: m_text
-      value: Zone 3
-      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 6045563387500616789, guid: f5f117ac63b85b9438d8bb92839feede, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 1534485026}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: f5f117ac63b85b9438d8bb92839feede, type: 3}
 --- !u!224 &743536548 stripped
 RectTransform:
@@ -6407,7 +6339,7 @@ MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 7409753302537096163, guid: f5f117ac63b85b9438d8bb92839feede, type: 3}
   m_PrefabInstance: {fileID: 743536547}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1534485023}
+  m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
@@ -7100,7 +7032,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 0, y: -224.99997}
+  m_AnchoredPosition: {x: 0, y: -225}
   m_SizeDelta: {x: 2304, y: -450}
   m_Pivot: {x: 0, y: 0.5}
 --- !u!114 &852266657
@@ -7262,7 +7194,7 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4281479730
+    rgba: 4294967295
   m_fontColor: {r: 1, g: 1, b: 1, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
@@ -7534,11 +7466,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1910619579418187329, guid: f5f117ac63b85b9438d8bb92839feede, type: 3}
       propertyPath: m_SizeDelta.x
-      value: 640
+      value: 960
       objectReference: {fileID: 0}
     - target: {fileID: 1910619579418187329, guid: f5f117ac63b85b9438d8bb92839feede, type: 3}
       propertyPath: m_SizeDelta.y
-      value: 120
+      value: 300
       objectReference: {fileID: 0}
     - target: {fileID: 1910619579418187329, guid: f5f117ac63b85b9438d8bb92839feede, type: 3}
       propertyPath: m_LocalPosition.x
@@ -7592,17 +7524,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: ShopButton
       objectReference: {fileID: 0}
-    - target: {fileID: 7409753302537096163, guid: f5f117ac63b85b9438d8bb92839feede, type: 3}
-      propertyPath: m_text
-      value: Zone 2
-      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 6045563387500616789, guid: f5f117ac63b85b9438d8bb92839feede, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 891644638}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: f5f117ac63b85b9438d8bb92839feede, type: 3}
 --- !u!224 &891644633 stripped
 RectTransform:
@@ -7614,7 +7539,7 @@ MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 7409753302537096163, guid: f5f117ac63b85b9438d8bb92839feede, type: 3}
   m_PrefabInstance: {fileID: 891644632}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 390826720}
+  m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
@@ -7631,50 +7556,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Button
---- !u!114 &891644638
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 390826720}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 64cc8a40f9848a54c94bf232155b0b4f, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: TMPEffects::TMPEffects.Components.TMPAnimator
-  database: {fileID: 0}
-  context:
-    scaleAnimations: 1
-    scaleUniformly: 1
-    useScaledTime: 1
-    tmpAnimator: {fileID: 891644638}
-  updateFrom: 0
-  animateOnStart: 1
-  animationsOverride: 0
-  defaultAnimationsStrings: []
-  defaultShowAnimationsStrings: []
-  defaultHideAnimationsStrings: []
-  excludedCharacters: 
-  excludedCharactersShow: 
-  excludedCharactersHide: 
-  excludePunctuation: 0
-  excludePunctuationShow: 0
-  excludePunctuationHide: 0
-  sceneKeywordDatabase: {fileID: 0}
-  keywordDatabase: {fileID: 0}
-  sceneAnimations:
-    _serializedList: []
-  sceneShowAnimations:
-    _serializedList: []
-  sceneHideAnimations:
-    _serializedList: []
-  preview: 0
-  useDefaultDatabase: 1
-  useDefaultKeywordDatabase: 1
-  initDatabase: 0
-  previewUpdatesPerSecond: 60
-  previewTimeScale: 1
 --- !u!1001 &916899160
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -11841,55 +11722,6 @@ MonoBehaviour:
   _currencyPrefix: $
   _chainWaitSeconds: 0.15
   _rateNumberSizePercent: 135
---- !u!1 &1534485023 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 6045563387500616789, guid: f5f117ac63b85b9438d8bb92839feede, type: 3}
-  m_PrefabInstance: {fileID: 743536547}
-  m_PrefabAsset: {fileID: 0}
---- !u!114 &1534485026
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1534485023}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 64cc8a40f9848a54c94bf232155b0b4f, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: TMPEffects::TMPEffects.Components.TMPAnimator
-  database: {fileID: 0}
-  context:
-    scaleAnimations: 1
-    scaleUniformly: 1
-    useScaledTime: 1
-    tmpAnimator: {fileID: 1534485026}
-  updateFrom: 0
-  animateOnStart: 1
-  animationsOverride: 0
-  defaultAnimationsStrings: []
-  defaultShowAnimationsStrings: []
-  defaultHideAnimationsStrings: []
-  excludedCharacters: 
-  excludedCharactersShow: 
-  excludedCharactersHide: 
-  excludePunctuation: 0
-  excludePunctuationShow: 0
-  excludePunctuationHide: 0
-  sceneKeywordDatabase: {fileID: 0}
-  keywordDatabase: {fileID: 0}
-  sceneAnimations:
-    _serializedList: []
-  sceneShowAnimations:
-    _serializedList: []
-  sceneHideAnimations:
-    _serializedList: []
-  preview: 0
-  useDefaultDatabase: 1
-  useDefaultKeywordDatabase: 1
-  initDatabase: 0
-  previewUpdatesPerSecond: 60
-  previewTimeScale: 1
 --- !u!1 &1536067507
 GameObject:
   m_ObjectHideFlags: 0
@@ -12371,7 +12203,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 1, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 0, y: -224.99997}
+  m_AnchoredPosition: {x: 0, y: -225}
   m_SizeDelta: {x: 1536, y: -450}
   m_Pivot: {x: 1, y: 0.5}
 --- !u!114 &1673235573
@@ -15222,7 +15054,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 0, y: -224.99997}
+  m_AnchoredPosition: {x: 0, y: -225}
   m_SizeDelta: {x: 2304, y: -450}
   m_Pivot: {x: 0, y: 0.5}
 --- !u!114 &1954839879
