@@ -20,6 +20,7 @@ namespace Game.Bootstrap
         [SerializeField] private InventoryView _inventoryView;
         [SerializeField] private HUDView _hudView;
         [SerializeField] private ZoneLook _zoneLook;
+        [SerializeField] private GuideController _guideController;
         
         [Header("Game Config & Zones")]
         [SerializeField] private GameStats _gameStats;
@@ -109,6 +110,7 @@ namespace Game.Bootstrap
             _inventoryView.Initialize(eventBus, _zoneService, activeZone.ZoneId, inputProvider);
             _hudView.Initialize(eventBus, _zoneService, _boostService, activeZone.ZoneId);
             _shopController.Initialize(eventBus, _zoneService, shopService, activeZone.ZoneId);
+            _guideController.Initialize(eventBus);
 
             if (_zoneSelectorController != null)
             {
