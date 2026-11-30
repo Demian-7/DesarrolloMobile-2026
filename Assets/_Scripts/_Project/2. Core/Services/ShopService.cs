@@ -28,7 +28,11 @@ namespace Game.Core
 
             zone.Board.UnlockCell(coord);
             zone.PricingStrategy.OnPurchase(coord);
-            
+
+            if (zone.Definition.Mode == BoardGenerationMode.InfiniteFrontier)
+            {
+                zone.Board.AddFrontierAround(coord);
+            }
             
             _eventBus.Publish(new SlotUnlockedEvent(zone.ZoneId, coord));
             _eventBus.Publish(new CurrencyChangedEvent(zone.ZoneId, zone.Wallet.Balance));

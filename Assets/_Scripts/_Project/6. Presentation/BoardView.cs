@@ -188,9 +188,33 @@ namespace Game.Presentation
             if (evt.ZoneId != _activeZoneId)
                 return;
 
-            if (_activeCells.TryGetValue(evt.Coord, out CellView cellView))
+            Zone zone = _zoneService.GetZone(_activeZoneId);
+            if (zone == null)
+                return;
+
+            Color tint = CurrentCellTint();
+
+            if (_activeCells.TryGetValue(evt.Coord, out CellView unlockedView))
             {
-                cellView.Setup(true, "", CurrentCellTint());
+                unlockedView.Setup(true, "", tint);
+            }
+
+            foreach (var kvp in zone.Board.Cells)
+            {
+                Cell cell = kvp.Value;
+
+                if (!_activeCells.TryGetValue(cell.Coordinate, out CellView cellView))
+                {
+                    Vector3 worldPos = GetWorldPosition(cell.Coordinate);
+                    cellView = Instantiate(_cellPrefab, worldPos, Quaternion.identity, transform);
+                    _activeCells.Add(cell.Coordinate, cellView);
+                }
+
+                if (!cell.IsUnlocked)
+                {
+                    CurrencyValue price = _shopService.GetSlotPrice(zone, cell.Coordinate);
+                    cellView.Setup(false, $"${price}", tint);
+                }
             }
         }
 

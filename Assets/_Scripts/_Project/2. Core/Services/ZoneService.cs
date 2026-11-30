@@ -56,6 +56,13 @@ namespace Game.Core
 
                 zone.Board.UnlockCell(definition.Layout.UnlockSequence[0].Coordinate);
             }
+            else
+            {
+                var origin = new CellCoord(0, 0);
+                zone.Board.AddCell(origin.X, origin.Y);
+                zone.Board.UnlockCell(origin);
+                zone.Board.AddFrontierAround(origin);
+            }
 
             if (definition.StartingCards != null && definition.StartingCards.Count > 0)
             {

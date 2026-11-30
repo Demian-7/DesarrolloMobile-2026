@@ -19,6 +19,11 @@ namespace Game.Core
             { Directions.BottomLeft, (-1, -1) },
         };
 
+        private static readonly (int dx, int dy)[] OrthogonalOffsets =
+        {
+            (1, 0), (-1, 0), (0, 1), (0, -1)
+        };
+
         private const Directions AllDirections =
             Directions.Right | Directions.Left | Directions.Top | Directions.Bottom |
             Directions.TopRight | Directions.TopLeft | Directions.BottomRight | Directions.BottomLeft;
@@ -94,6 +99,18 @@ namespace Game.Core
                 InteractionType.AllMap => GetAllCells(),
                 _ => new List<Cell>()
             };
+        }
+
+        public void AddFrontierAround(CellCoord coord)
+        {
+            foreach (var (dx, dy) in OrthogonalOffsets)
+            {
+                var neighbor = new CellCoord(coord.X + dx, coord.Y + dy);
+                if (!Cells.ContainsKey(neighbor))
+                {
+                    Cells[neighbor] = new Cell(neighbor.X, neighbor.Y);
+                }
+            }
         }
     }
 }
