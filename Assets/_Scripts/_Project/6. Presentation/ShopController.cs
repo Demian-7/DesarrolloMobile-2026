@@ -134,7 +134,12 @@ namespace Game.Presentation
 
                 if (hasPack)
                 {
-                    _priceTexts[i].text = $"${packs[i].Price}";
+                    CardPackDefinition pack = packs[i];
+                    string displayName = string.IsNullOrEmpty(pack.DisplayName)
+                        ? $"Pack {i + 1}"
+                        : pack.DisplayName;
+
+                    _priceTexts[i].text = $"{displayName}\n(${pack.Price})";
                 }
             }
 
